@@ -867,7 +867,6 @@ runCode: function(runMode) {
             runMode = "normal";
         PythonIDE.runMode = runMode;
         PythonIDE.python.outputListeners = [];
-        PythonIDE.showHint(selectedLang === 'en' ? "Program is running..." : "Програма виконується...");
         
         const btnStopRunningEl = document.getElementById('btn_stopRunning');
         if (btnStopRunningEl) btnStopRunningEl.classList.add('visibleButton');
@@ -944,8 +943,6 @@ runCode: function(runMode) {
         Sk.misceval.callsimAsync(handlers, function() {
             return Sk.importMainWithBody(PythonIDE.currentFile.replace(".py", ""),false,code,true);
         }).then(function(module){
-            PythonIDE.showHint(selectedLang === 'en' ? "The program has completed execution." : "Програма завершила виконання.");
-            
             if (btnStopRunning) btnStopRunning.style.display = "none";
             if (btnRun) btnRun.style.display = "block";
             
@@ -1849,13 +1846,6 @@ if(localStorage.loadAction === "restoreCode") {
         
         const toolButtons = document.querySelectorAll('.toolButton');
         toolButtons.forEach(function(btn) {
-            btn.addEventListener('mouseenter', function(e) {
-                const alt = e.currentTarget.getAttribute('alt');
-                if (alt) {
-                    PythonIDE.showHint(alt);
-                }
-            });
-            
             btn.addEventListener('click', function(e) {
                 switch (e.currentTarget.id) {
                     case 'btn_reset_code':
@@ -2013,12 +2003,12 @@ initSettings: function() {
                     case 'radio_run_mode_all':
                         PythonIDE.runMode = "normal";
                         const btnRun = document.getElementById('btn_run');
-                        if (btnRun) { btnRun.dataset.mode = "normal"; btnRun.src = "./media/play.png"; }
+                        if (btnRun) btnRun.dataset.mode = "normal";
                         break;
                     case 'radio_run_mode_single':
                         PythonIDE.runMode = "step";
                         const btnRunStep = document.getElementById('btn_run');
-                        if (btnRunStep) { btnRunStep.dataset.mode = "step"; btnRunStep.src = "./media/step.png"; }
+                        if (btnRunStep) btnRunStep.dataset.mode = "step";
                         break;
                     case 'radio_run_mode_anim':
                         PythonIDE.runMode = "anim";

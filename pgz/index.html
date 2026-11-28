@@ -40,6 +40,23 @@
     <link rel="stylesheet" href="./jquery/ui/1.13.3/themes/base/jquery-ui.css">
  </head>
 <body>
+<!-- Іконки Lucide (https://lucide.dev, ліцензія ISC): <svg class="icon"><use href="#i-..."/></svg> -->
+<svg id="icons" style="display: none;">
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+  <symbol id="i-step" viewBox="0 0 24 24"><line x1="6" x2="6" y1="4" y2="20"/><polygon points="10,4 20,12 10,20"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-console" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 13v8l-4-4"/><path d="m12 21 4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-draw" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-handbook" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+</svg>
 	<div id="page-loader">
 		<div class="spinner"></div>
 	</div>
@@ -1383,49 +1400,34 @@
     "></button>	
 <!-- верхня панель -->
 <div id="topPanel" style="display: none;">
-  <!-- ліва частина: кнопки (інструменти) -->
+  <!-- ліва частина: логотип і кнопки -->
   <div id="toolPanel" class="toolPanel">
-    <img title="Виконати" data-i18n-title="run_title" alt="Натисніть, щоб виконати код" data-i18n-alt="run_alt" id="btn_run" class="toolButton" src="./media/play.png">
-    <img title="Припинити" class="toolButton" src="./media/stop.png" id="btn_stopRunning" style="display:none;">
-    <img alt="Натисніть, щоб показати/сховати кнопки" data-i18n-alt="tools_alt" title="Показати/сховати кнопки" data-i18n-title="tools_title" class="toolButton" src="./media/ttools.png" id="btn_tools1" style="display:none;">
-    <img title="Відкрити консоль" data-i18n-title="console_title" alt="Консоль - показати або сховати вікно консолі" data-i18n-alt="console_alt" class="toolButton" src="./media/console.png" onclick="showConsole()">
-    <img title="Новий проєкт" class="toolButton" src="./media/new-project.png" onclick="createNewProject()">
-    <img title="Відкрити проєкт" alt="Відкрити проєкт" id="btn_pgz_open" class="toolButton" src="./media/pgz-open.png" onclick="importGallery()">
-    <img title="Зберегти проєкт" alt="Зберегти проєкт" id="btn_pgz_save" class="toolButton" src="./media/pgz-save.png" onclick="exportGallery()">
-    <img title="Імпорт ресурсів" alt="Імпорт ресурсів" class="toolButton" src="./media/import.png" onclick="openImportModal()">
-    <img title="Галерея ресурсів" alt="Галерея ресурсів" class="toolButton" src="./media/gallery.png" onclick="toggleShowGallery()">    
-    <img title="Редактор зображень" alt="Редактор зображень" class="toolButton" src="./media/img-edit.png" onclick="showEditor()"> 
-    <img title="Відновити останній збережений код" alt="Відновити код" id="btn_restore_code" class="toolButton" src="./media/restore-code.png" onclick="restoreLastSavedCode()">
-    <img title="Завантажити та отримати файли" data-i18n-title="share_title" alt="Файли - завантажити та отримати" data-i18n-alt="share_alt" id="btn_show_share" class="toolButton" src="./media/share.png">
-    <img title="Налаштування" data-i18n-title="settings_title" alt="Налаштувати екран" data-i18n-alt="settings_alt" id="btn_show_settings" class="toolButton" src="./media/settings.png">
-    <img title="Посібник з Pygame Zero" alt="Посібник з Pygame Zero" class="toolButton" src="./media/pgz-handbook.png"  onclick="showHandbook()">
-   
+    <div id="appLogo" title="PGZ Studio"></div>
+    <button id="btn_run" class="toolButton" data-mode="normal" title="Виконати" data-i18n-title="run_title">
+      <svg class="icon icon-run"><use href="#i-run"/></svg><svg class="icon icon-step"><use href="#i-step"/></svg>
+    </button>
+    <button id="btn_stopRunning" class="toolButton" title="Припинити" style="display:none;"><svg class="icon icon-stop"><use href="#i-stop"/></svg></button>
+    <button class="toolButton" title="Відкрити консоль" data-i18n-title="console_title" onclick="showConsole()"><svg class="icon"><use href="#i-console"/></svg></button>
+    <button class="toolButton" title="Новий проєкт" onclick="createNewProject()"><svg class="icon"><use href="#i-new"/></svg></button>
+    <button id="btn_pgz_open" class="toolButton" title="Відкрити проєкт" onclick="importGallery()"><svg class="icon"><use href="#i-open"/></svg></button>
+    <button id="btn_pgz_save" class="toolButton" title="Зберегти проєкт" onclick="exportGallery()"><svg class="icon"><use href="#i-save"/></svg></button>
+    <button class="toolButton" title="Імпорт ресурсів" onclick="openImportModal()"><svg class="icon"><use href="#i-import"/></svg></button>
+    <button class="toolButton" title="Галерея ресурсів" onclick="toggleShowGallery()"><svg class="icon"><use href="#i-images"/></svg></button>
+    <button class="toolButton" title="Редактор зображень" onclick="showEditor()"><svg class="icon"><use href="#i-draw"/></svg></button>
+    <button id="btn_restore_code" class="toolButton" title="Відновити останній збережений код" onclick="restoreLastSavedCode()"><svg class="icon"><use href="#i-restore"/></svg></button>
+    <button id="btn_show_share" class="toolButton" title="Завантажити та отримати файли" data-i18n-title="share_title"><svg class="icon"><use href="#i-share"/></svg></button>
+    <button id="btn_show_settings" class="toolButton" title="Налаштування" data-i18n-title="settings_title"><svg class="icon"><use href="#i-settings"/></svg></button>
+    <button class="toolButton" title="Посібник з Pygame Zero" onclick="showHandbook()"><svg class="icon"><use href="#i-handbook"/></svg></button>
   </div>
-  <div id="hintBar" data-i18n="hint_bar" style="left:50px;margin-top:20px;font-size: 14px;z-index: 3500;color: #FFF;"></div>
-  <!-- права частина: поле назви проєкту -->
-  <input type="text" id="projectNameInput" 
-         placeholder="Назва проєкту" 
-         maxlength="32"
-         style="
-           padding: 6px 10px;
-           border-radius: 20px;
-           border: 2px solid #67ade8;
-           background-color: white;
-           font-family: inherit;
-           font-size: 14px;
-           min-width: 240px;
-           max-width: 280px;
-           box-sizing: border-box;
-           margin-top: 20px;
-           z-index: 10;           
-         ">
+  <!-- по центру: назва проєкту -->
+  <input type="text" id="projectNameInput" placeholder="Назва проєкту" maxlength="32">
 </div>
 
 <!-- основний макет -->
 <div id="mainLayout" style="display: none; height: calc(100vh - 60px);background-color: #2a2a2a;">
   <!-- ліва частина -->
   <div style="flex: 1; display: flex; flex-direction: column; min-width: 0;background-color: #2a2a2a;margin-bottom: 20px;">
-    <div id="editorContainer" style="flex: 1; min-height: 0; border: 1px solid #444; background-color: #fff;position: relative;margin-top: 20px;margin-left: 10px;border-radius: 12px;">
+    <div id="editorContainer" style="flex: 1; min-height: 0; border: 1px solid #444; background-color: #fff;position: relative;margin-left: 10px;border-radius: 12px;">
       <span id="file_tabs" style="display:none;"><span class="file_tab file_tab_selected" data-i18n="file_tab_name">my_pgz.py</span></span>
       <div id="editor" style="position: absolute; height: 95%"></div>
     </div>
@@ -1434,7 +1436,7 @@
     </div>
   </div>
      <!-- права частина -->
-     <div id="rightBar" style="width: 20%;flex: 1; display: flex; flex-direction: column; min-width: 0;max-width:480px; background-color: #2a2a2a;margin-bottom: 20px;margin-right:20px;margin-top: 20px;">
+     <div id="rightBar" style="width: 20%;flex: 1; display: flex; flex-direction: column; min-width: 0;max-width:480px; background-color: #2a2a2a;margin-bottom: 20px;margin-right:20px;">
 		 <div class="container" id="splashImg" style="margin-left: 10px; display: flex;justify-content: center;align-items: center;height:100%;border-radius: 10px;background:#140b20;margin-bottom: -20px;">
 			<img src="./media/splash.png" alt="" width="90%">
 		</div>
@@ -2588,6 +2590,8 @@ async function input(title, text) {
             return await ModalUI.show(title, text, 'input');
 }  
 </script>
+<!-- сповіщення: PythonIDE.showHint() -->
+<div id="hintBar" style="display: none;"></div>
 <!-- Прихований input для завантаження файлів (потрібен для lib.js) -->
 <input type="file" id="file-btn" hidden> 
 <script>

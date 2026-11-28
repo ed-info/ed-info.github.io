@@ -302,15 +302,13 @@ html {
 	background: #2a2a2a;;	
 }
 
+/* === ВЕРХНЯ ПАНЕЛЬ === */
 #topPanel {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 40px;
+  position: relative;
+  height: 60px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 15px;
+  padding: 0 10px;
   background: #2a2a2a;
   z-index: 1000; /* гарантовано над усім */
   box-sizing: border-box;
@@ -319,24 +317,85 @@ html {
 #topPanel .toolPanel {
   display: flex;
   align-items: center;
-  gap: 8px; /* відступ між кнопками */
-  margin-top: 20px;
+  gap: 4px; /* відступ між кнопками */
+}
+
+/* логотип: верхня частина media/splash.png (геймпад «PG») без підпису */
+#appLogo {
+  flex: 0 0 auto;
+  width: 66px;
+  height: 40px;
+  margin-right: 8px;
+  border-radius: 8px;
+  background: #140b20 url("./media/splash.png") no-repeat -17px -45px / 100px auto;
+}
+
+/* однотонні іконки Lucide з <svg id="icons"> в index.html */
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #topPanel .toolButton {
-  height: 40px;
-  width: auto;
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #d4d4d4;
   cursor: pointer;
-  z-index:100;
 }
+#topPanel .toolButton:hover { background: #ffffff18; }
+#topPanel .toolButton .icon { display: block; }
+#btn_run { color: #4caf50; }
+#btn_stopRunning { color: #f44336; }
+/* «Виконати» показує іконку свого режиму (data-mode задає lib.js) */
+#btn_run[data-mode="step"] .icon-run,
+#btn_run:not([data-mode="step"]) .icon-step { display: none; }
 
+/* назва проєкту по центру панелі */
+#projectNameInput {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 240px;
+  height: 28px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid #555;
+  border-radius: 4px;
+  outline: none;
+  background: #3c3c3c;
+  color: #ddd;
+  font: 13px system-ui, "Segoe UI", sans-serif;
+  text-align: center;
+}
+#projectNameInput:hover { border-color: #6a6a6a; }
+#projectNameInput:focus { border-color: #007acc; box-shadow: 0 0 0 1px #007acc; color: #fff; }
 
-
-.toolButton {
-	max-width: 50px;
-	max-height: 50px;
-	transition: all 1s;
-	border-radius:10px;
+/* сповіщення PythonIDE.showHint() у правому нижньому куті */
+#hintBar {
+  position: fixed;
+  right: 16px;
+  bottom: 70px;
+  z-index: 100001;
+  max-width: 360px;
+  padding: 10px 14px;
+  background: #252526;
+  color: #ccc;
+  border: 1px solid #3c3c3c;
+  border-left: 3px solid #007acc;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  font: 13px/1.4 system-ui, sans-serif;
+  cursor: pointer;
 }
 
 .hiddenButton {
@@ -724,11 +783,6 @@ li.CodeMirror-hint-active {
   /*.toolButton:hover {
     width:60px;
  }*/
- 
- #hintBar {
-	font-size: 2em;
-	height: 2em;	 
- }
 }
 
 @media print {
