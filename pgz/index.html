@@ -155,81 +155,118 @@
   margin-bottom: 4px;
 }
 
+/* Імпорт зображень з онлайн-галереї */
+#importModal {
+  z-index: 2000;
+}
+
+#importModal .modal-content {
+  height: 70vh;
+  overflow: auto;
+}
+
+#importCategories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+#importCategories button {
+  background: #3a3d41;
+  color: #ddd;
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: 12px system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+#importCategories button:hover {
+  background: #45494e;
+}
+
+#importCategories button.is-selected {
+  background: #0e639c;
+  color: #fff;
+}
+
+#importImages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 450px;
+  overflow-y: auto;
+  padding: 4px 14px;
+}
+
+#importFileBtnContainer {
+  margin: 15px 0;
+  text-align: center;
+}
+
 /* ========================================
    МОДАЛЬНЕ ВІКНО СТВОРЕННЯ ПРОЄКТУ
    ======================================== */
-#newProjectModal input[type="text"],
-#newProjectModal input[type="number"],
-#newProjectModal textarea,
-#newProjectModal select {
-  transition: all 0.3s ease;
+#newProjectModal {
+  z-index: 4000;
 }
 
-#newProjectModal input[type="text"]:focus,
-#newProjectModal input[type="number"]:focus,
-#newProjectModal textarea:focus,
-#newProjectModal select:focus {
-  outline: none;
-  border-color: #4caf50;
-  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+#newProjectModal .modal-content {
+  width: 500px;
+  overflow: auto;
 }
 
-#newProjectModal input:disabled,
-#newProjectModal textarea:disabled {
-  background-color: #444;
+#newProjectForm {
+  padding: 14px;
+}
+
+#newProjectForm .form-group {
+  margin-bottom: 14px;
+}
+
+#newProjectForm label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+#newProjectForm .form-sublabel {
+  margin-bottom: 3px;
   color: #888;
-  cursor: not-allowed;
+  font-size: 12px;
 }
 
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+#newProjectForm input[type="text"],
+#newProjectForm select,
+#newProjectForm textarea {
+  width: 100%;
+  box-sizing: border-box;
 }
 
-#newProjectModal > div {
-  animation: modalFadeIn 0.3s ease-out;
+#newProjectForm select {
+  margin-bottom: 10px;
 }
 
-#newProjectModal label {
+#newProjectForm textarea {
+  resize: vertical;
+}
+
+#projectFileName {
+  font-family: monospace;
+}
+
+.form-row {
   display: flex;
-  align-items: center;
-  gap: 5px;
+  gap: 10px;
 }
 
-#newProjectModal label::before {
-  content: '•';
-  color: #4caf50;
-  font-size: 20px;
-  line-height: 1;
+.form-row > div {
+  flex: 1;
 }
 
-#newProjectModal button {
-  position: relative;
-  overflow: hidden;
-}
-
-#newProjectModal button::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-#newProjectModal button:active::after {
-  width: 300px;
-  height: 300px;
+.form-row input[type="number"] {
+  width: 100px;
 }
 
 /* ========================================
@@ -255,12 +292,11 @@
 .file-action-button {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-radius: 10px;
+  background: #2d2d30;
+  border-radius: 8px;
   padding: 16px;
-  border: 1px solid #dee2e6;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.2s ease;
+  border: 1px solid #3c3c3c;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
   cursor: pointer;
   text-align: left;
   font-family: inherit;
@@ -291,22 +327,16 @@
 
 /* Ефекти при наведенні */
 .file-action-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  border-color: #adb5bd;
-}
-
-.file-action-button:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background: #2a2d2e;
+  border-color: #007acc;
 }
 
 /* Фокус для доступності */
 .file-action-button:focus,
 .file-action-button:focus-within {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
-  border-color: #007bff;
+  box-shadow: 0 0 0 1px #007acc;
+  border-color: #007acc;
 }
 
 /* Заголовок картки */
@@ -316,19 +346,19 @@
   gap: 10px;
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #e9ecef;
+  border-bottom: 1px solid #3c3c3c;
 }
 
 .card-header i {
   font-size: 20px;
-  color: #495057;
+  color: #4fc3f7;
 }
 
 .card-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  color: #212529;
+  color: #fff;
 }
 
 /* Тіло картки */
@@ -342,7 +372,7 @@
 .card-body p {
   margin: 0 0 16px 0;
   font-size: 13px;
-  color: #495057;
+  color: #ccc;
   line-height: 1.5;
 }
 
@@ -353,88 +383,15 @@
   gap: 6px;
   margin-top: auto;
   padding: 8px 12px;
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: #1e1e1e;
   border-radius: 4px;
   font-size: 12px;
-  color: #6c757d;
-  border-left: 3px solid #28a745;
+  color: #ccc;
+  border-left: 3px solid #007acc;
 }
 
 .shortcut-hint i {
   font-size: 14px;
-}
-
-/* Кольори для різних кнопок */
-#btn_show_recover_label {
-  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
-}
-
-#btn_show_recover_label .card-header i,
-#btn_show_recover_label .card-header h3 {
-  color: #fff;
-}
-
-#btn_show_recover_label .card-header {
-  border-bottom-color: rgba(255, 255, 255, 0.2);
-}
-
-#btn_show_recover_label .card-body p {
-  color: #e9ecef;
-}
-
-#btn_show_recover_label:hover {
-  background: linear-gradient(135deg, #5a6268 0%, #4e555b 100%);
-  border-color: #4e555b;
-}
-
-#btnDownloadLabel {
-  background: linear-gradient(135deg, #28a745 0%, #218838 100%);
-}
-
-#btnDownloadLabel .card-header i,
-#btnDownloadLabel .card-header h3 {
-  color: #fff;
-}
-
-#btnDownloadLabel .card-header {
-  border-bottom-color: rgba(255, 255, 255, 0.2);
-}
-
-#btnDownloadLabel .card-body p {
-  color: #e9ecef;
-}
-
-#btnDownloadLabel .shortcut-hint {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-left-color: #fff;
-  color: #fff;
-}
-
-#btnDownloadLabel:hover {
-  background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
-  border-color: #1e7e34;
-}
-
-.file-upload-button {
-  background: linear-gradient(135deg, #007bff 0%, #0069d9 100%);
-}
-
-.file-upload-button .card-header i,
-.file-upload-button .card-header h3 {
-  color: #fff;
-}
-
-.file-upload-button .card-header {
-  border-bottom-color: rgba(255, 255, 255, 0.2);
-}
-
-.file-upload-button .card-body p {
-  color: #e9ecef;
-}
-
-.file-upload-button:hover {
-  background: linear-gradient(135deg, #0069d9 0%, #0062cc 100%);
-  border-color: #0062cc;
 }
 
 /* Адаптивність */
@@ -462,35 +419,6 @@
   }
 }
 
-/* Темна тема для модального вікна */
-#saveModal .modal-dark {
-  background-color: #1a1a1a;
-}
-
-#saveModal .modal-title {
-  color: #e0e0e0;
-}
-
-#saveModal .modal-body {
-  color: #d4d4d4;
-}
-
-/* Анімації */
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-#saveModal .modal-content {
-  animation: modalSlideIn 0.3s ease-out;
-}
-
 /* ========================================
    МОДАЛЬНЕ ВІКНО ВІДНОВЛЕННЯ
    ======================================== */
@@ -500,33 +428,36 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: rgba(0, 0, 0, 0.55);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 10000;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(2px);
+}
+
+.modal-content,
+.modal-mcontent,
+.modal-error {
+  background-color: #252526;
+  color: #ccc;
+  border: 1px solid #3c3c3c;
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+  font: 13px/1.5 system-ui, "Segoe UI", sans-serif;
 }
 
 .modal-content {
-  background-color: #1e1e1e;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   width: 90%;
   max-width: 900px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid #3a3a3a;
-}
-
-.modal-dark {
-  background-color: #1a1a1a;
 }
 
 .modal-header {
-  padding: 18px 24px;
-  border-bottom: 1px solid #333;
+  padding: 10px 14px;
+  border-bottom: 1px solid #3c3c3c;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -534,20 +465,21 @@
 
 .modal-title {
   margin: 0;
-  font-size: 18px;
-  color: #e0e0e0;
-  font-weight: 500;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
 }
 
 .modal-close {
   background: none;
   border: none;
-  font-size: 32px;
+  font-size: 20px;
+  line-height: 1;
   cursor: pointer;
   color: #aaa;
   padding: 0;
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -561,21 +493,70 @@
 }
 
 .modal-body {
-  padding: 24px;
+  padding: 14px;
   overflow-y: auto;
   flex-grow: 1;
-  color: #d4d4d4;
+}
+
+/* Поля вводу в діалогах */
+.modal-content input[type="text"],
+.modal-content input[type="number"],
+.modal-content select,
+.modal-content textarea {
+  background: #3c3c3c;
+  color: #eee;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font: 13px system-ui, "Segoe UI", sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+  border-color: #007acc;
+  box-shadow: 0 0 0 1px #007acc;
+}
+
+.modal-content input:disabled,
+.modal-content textarea:disabled {
+  color: #888;
+  cursor: not-allowed;
+}
+
+.modal-content input[type="range"],
+.modal-content input[type="radio"] {
+  accent-color: #007acc;
+}
+
+/* Вікно повідомлень (message/confirm/input), решта стилів у new-message.css */
+.modal-mcontent {
+  width: 400px;
+}
+
+#modal-title {
+  margin: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid #3c3c3c;
   font-size: 14px;
-  line-height: 1.6;
+  font-weight: 600;
+  color: #fff;
+}
+
+#modal-text {
+  margin: 0;
+  padding: 14px;
 }
 
 /* Інформаційна секція */
 .modal-info {
   margin-bottom: 20px;
-  padding: 15px;
-  background-color: rgba(50, 50, 50, 0.5);
-  border-radius: 8px;
-  border-left: 4px solid #5c7aff;
+  padding: 12px 14px;
+  background-color: #1e1e1e;
+  border-radius: 4px;
+  border-left: 3px solid #007acc;
 }
 
 .info-text {
@@ -779,81 +760,95 @@
 
 /* Кнопки дій */
 .modal-actions {
-  margin: 20px 0;
+  margin: 20px 0 0;
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 8px;
 }
 
+/* Кнопки: одна основна (синя), решта нейтральні, небезпечна — червоний контур */
 .btn-primary,
+.btn-secondary,
 .btn-danger {
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
+  border: 0;
+  padding: 6px 14px;
+  border-radius: 4px;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
+  font: 13px system-ui, "Segoe UI", sans-serif;
+  color: #fff;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  gap: 6px;
+  transition: background-color 0.2s ease;
 }
 
 .btn-primary {
-  background-color: #4caf50;
-  color: white;
+  background-color: #0e639c;
 }
 
 .btn-primary:hover {
-  background-color: #4a6bff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(92, 122, 255, 0.4);
+  background-color: #1177bb;
 }
 
-.btn-primary:active {
-  transform: translateY(0);
+.btn-secondary {
+  background-color: #3a3d41;
+}
+
+.btn-secondary:hover {
+  background-color: #45494e;
 }
 
 .btn-danger {
-  background-color: #dc3545;
-  color: white;
-  margin-top: 10px;
+  background-color: transparent;
+  color: #f48771;
+  border: 1px solid #f48771;
+  padding: 5px 13px;
 }
 
 .btn-danger:hover {
-  background-color: #c82333;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+  background-color: rgba(244, 135, 113, 0.13);
 }
 
-.btn-danger:active {
-  transform: translateY(0);
+/* Попередження */
+.warning-section,
+.warning-box {
+  padding: 12px 14px;
+  background-color: #1e1e1e;
+  border-radius: 4px;
+  border-left: 3px solid #cca700;
 }
 
-/* Секція попереджень */
 .warning-section {
   margin-top: 20px;
-  padding: 18px;
-  background-color: rgba(66, 45, 0, 0.4);
-  border: 1px solid #5c4b00;
-  border-radius: 8px;
-  border-left: 4px solid #ffc107;
+}
+
+.warning-box {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.warning-box > i {
+  color: #cca700;
 }
 
 .warning-text {
   margin: 0 0 10px 0;
-  color: #e0e0e0;
+  color: #ccc;
+}
+
+.warning-box .warning-text {
+  margin: 0;
 }
 
 .warning-caution {
-  margin: 8px 0;
-  color: #ffc107;
-  font-size: 13px;
+  margin: 8px 0 12px;
+  color: #cca700;
 }
 
 .warning-caution i {
-  color: #ffc107;
+  color: #cca700;
   margin-right: 6px;
 }
 
@@ -862,18 +857,6 @@
   .modal-content {
     width: 95%;
     margin: 10px;
-  }
-  
-  .modal-body {
-    padding: 16px;
-  }
-  
-  .modal-header {
-    padding: 14px 16px;
-  }
-  
-  .modal-title {
-    font-size: 18px;
   }
   
   .preview-content {
@@ -1229,7 +1212,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1238,12 +1222,8 @@
 }
 
 .modal-error {
-    background: #2d2d2d;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-
     width: 90vw;
-    max-width: 400px;
+    max-width: 480px;
 
     max-height: 80dvh;
 
@@ -1254,66 +1234,41 @@
 
 
 .error-modal-header {
-    background: #dc3545;
-    color: white;
-    padding: 15px 20px;
+    color: #fff;
+    padding: 10px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 3px solid #c82333;
+    border-bottom: 1px solid #3c3c3c;
 }
 
 .error-modal-header h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: 14px;
     font-weight: 600;
 }
 
-.modal-close {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 28px;
-    cursor: pointer;
-    line-height: 1;
-    padding: 0;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-}
-
-.modal-close:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-.modal-body {
-    padding: 20px;
-    overflow-y: auto;
-    flex-grow: 1;
+.error-modal-header h3::before {
+    content: "● ";
+    color: #f14c4c;
 }
 
 .error-message {
-    background: #3a3a3a;
-    border-left: 4px solid #dc3545;
-    padding: 15px;
-    margin-bottom: 15px;
+    background: #1e1e1e;
+    border-left: 3px solid #f14c4c;
+    padding: 10px 12px;
     border-radius: 4px;
-    font-family: 'Courier New', monospace;
-    font-size: 16px;
-    font-weight: bold;
+    font-family: monospace;
+    font-size: 13px;
     line-height: 1.5;
-    color: #fff;
+    color: #f48771;
     white-space: pre-wrap;
     word-break: break-word;
 }
 
 
 .btn-goto-line {
-    background: #007bff;
+    background: #0e639c;
     color: white;
     border: none;
     padding: 6px 12px;
@@ -1326,47 +1281,15 @@
 }
 
 .btn-goto-line:hover {
-    background-color: #0056b3;
+    background-color: #1177bb;
 }
 
 .modal-footer {
-    padding: 15px 20px;
-    background: #333;
+    padding: 10px 14px;
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
-    border-top: 1px solid #444;
-}
-
-.btn-primary,
-.btn-secondary {
-    padding: 8px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.2s;
-}
-
-.btn-primary {
-    background: #28a745;
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: #218838;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-}
-
-.btn-secondary {
-    background: #6c757d;
-    color: white;
-}
-
-.btn-secondary:hover {
-    background-color: #5a6268;
+    gap: 8px;
+    border-top: 1px solid #3c3c3c;
 }
 
 @keyframes fadeIn {
@@ -1521,23 +1444,23 @@
 </div>
 
 <!-- Модальне вікно імпорту -->
-<div id="importModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:2000; justify-content:center; align-items:center;">
-  <div class="modal-content modal-dark"style="height:70vh; overflow:auto;">
+<div id="importModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content modal-dark">
 
         <div class="modal-header">
             <h3 class="modal-title" >📥 Імпорт зображень</h3>
-            <button class="modal-close" <button onclick="closeImportModal()" aria-label="Close">&times;</button>
+            <button class="modal-close" onclick="closeImportModal()" aria-label="Close">&times;</button>
         </div>
 
     <!-- Категорії -->
-    <div id="importCategories" style="display:flex; flex-wrap:wrap; gap:8px; margin-left:10px;margin-bottom:15px;margin-top:10px;"></div>
+    <div id="importCategories"></div>
 
     <!-- Зображення -->
-    <div id="importImages" style="display:flex; flex-wrap:wrap; gap:10px; max-height:450px; overflow-y:auto; padding:4px;"></div>
+    <div id="importImages"></div>
 
     <!-- Кнопка імпорту -->
-    <div id="importFileBtnContainer" style="margin-top:15px; text-align:center; display:none;">
-      <button onclick="importSelectedImage()" style="background:#4caf50; color:white; border:0; border-radius:6px; padding:8px 20px; font-size:14px;">Імпортувати файл</button>
+    <div id="importFileBtnContainer" style="display:none;">
+      <button class="btn-primary" onclick="importSelectedImage()">Імпортувати файл</button>
     </div>
   </div>
 </div>
@@ -1548,7 +1471,7 @@
     </div>
 
 		<div id="modal-container" class="modal-overlay" style="display:none;">
-			<div class="modal-mcontent" style="width:400px; height:auto;background: #fff;padding: 20px;border-radius: 10px;font-family: sans-serif">
+			<div class="modal-mcontent">
 				<h3 id="modal-title">Заголовок</h3>
 				<p id="modal-text">Текст повідомлення...</p>
 				<div id="modal-input-wrapper" class="modal-input-wrapper" style="display: none;">
@@ -1871,7 +1794,7 @@
             <!-- Слайдер для вибору версії -->
             <div class="slider-container-recover">
                 <input type="range" id="slider_recover" min="0" max="0" value="0" class="slider-native-recover">
-                <div id="recover_time" class="recover-time-info" style="margin-top:20px; background: #333;">
+                <div id="recover_time" class="recover-time-info">
                     Перетягніть повзунок, щоб переглянути попередній стан коду
                 </div>
             </div>
@@ -1966,7 +1889,8 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1985,9 +1909,10 @@
         iframe.style.cssText = `
             width: 80vw;
             height: 90vh;
-            border: none;
-            border-radius: 8px;
-            background: white;
+            border: 1px solid #3c3c3c;
+            border-radius: 10px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+            background: #1e1e1e;
         `;
         iframe.id = 'drawEditorFrame';
     
@@ -2149,185 +2074,79 @@ function restoreLastSavedCode() {
 </div>
 </div>
 <!-- вікно створення нового проєкту -->
-<div id="newProjectModal" style="
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.8);
-    z-index: 4000;
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(4px);
-">
+<div id="newProjectModal" class="modal-overlay" style="display:none;">
  
-   <div class="modal-content modal-dark"style="width:500px; overflow:auto;">
+   <div class="modal-content modal-dark">
 
         <div class="modal-header">
             <h3 class="modal-title" >Створити новий проєкт</h3>
-            <button class="modal-close" <button onclick="closeNewProjectModal()" aria-label="Close">&times;</button>
+            <button class="modal-close" onclick="closeNewProjectModal()" aria-label="Close">&times;</button>
         </div>
  
  
-        <form id="newProjectForm" style="margin:20px;">
+        <form id="newProjectForm">
 
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px; color: #ccc; font-size: 13px;">
-                    Назва проєкту:
-                </label>
+            <div class="form-group">
+                <label for="projectFileName">Назва проєкту:</label>
                 <input type="text" id="projectFileName" 
                        placeholder="myWonderfulGame" 
-                       maxlength="50"
-                       style="
-                           width: 100%;
-                           padding: 10px;
-                           border-radius: 6px;
-                           border: 1px solid #444;
-                           background-color: #333;
-                           color: white;
-                           font-family: monospace;
-                           font-size: 14px;
-                           box-sizing: border-box;
-                       ">
+                       maxlength="50">
             </div>
 
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px; color: #ccc; font-size: 13px;">
-                    Заголовок вікна проєкту:
-                </label>
+            <div class="form-group">
+                <label for="projectWindowTitle">Заголовок вікна проєкту:</label>
                 <input type="text" id="projectWindowTitle" 
                        placeholder="Pygame Zero" 
-                       maxlength="60"
-                       style="
-                           width: 100%;
-                           padding: 10px;
-                           border-radius: 6px;
-                           border: 1px solid #444;
-                           background-color: #333;
-                           color: white;
-                           font-size: 14px;
-                           box-sizing: border-box;
-                       ">
+                       maxlength="60">
             </div>
 
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 10px; color: #ccc; font-size: 13px;">
-                    Розмір вікна проєкту:
-                </label>
+            <div class="form-group">
+                <label for="presetWindowSize">Розмір вікна проєкту:</label>
                 
                 <!-- Вибір зі списку -->
-                <div style="margin-bottom: 10px;">
-                    <select id="presetWindowSize" style="
-                        width: 100%;
-                        padding: 8px;
-                        border-radius: 6px;
-                        border: 1px solid #444;
-                        background-color: #333;
-                        color: white;
-                        font-size: 14px;
-                        margin-bottom: 10px;
-                    ">
-                        <option value="custom">Власний розмір</option>
-                        <option value="1280x1024">1280×1024</option>
-                        <option value="1280x960">1280×960</option>
-                        <option value="1024x768">1024×768</option>
-                        <option value="800x600">800×600</option>
-                        <option value="720x480">720×480</option>
-                        <option value="640x480">640×480</option>
-                    </select>
-                </div>
+                <select id="presetWindowSize">
+                    <option value="custom">Власний розмір</option>
+                    <option value="1280x1024">1280×1024</option>
+                    <option value="1280x960">1280×960</option>
+                    <option value="1024x768">1024×768</option>
+                    <option value="800x600">800×600</option>
+                    <option value="720x480">720×480</option>
+                    <option value="640x480">640×480</option>
+                </select>
                 
                 <!-- Поля для власного розміру -->
-                <div style="display: flex; gap: 10px;">
-                    <div style="flex: 1;">
-                        <label style="display: block; margin-bottom: 3px; color: #888; font-size: 12px;">
-                            Ширина:
-                        </label>
+                <div class="form-row">
+                    <div>
+                        <label class="form-sublabel" for="windowWidth">Ширина:</label>
                         <input type="number" id="windowWidth" 
                                value="800"
                                min="100"
-                               max="1920"
-                               style="
-                                   width: 100px;
-                                   padding: 8px;
-                                   border-radius: 6px;
-                                   border: 1px solid #444;
-                                   background-color: #333;
-                                   color: white;
-                                   font-size: 14px;
-                               ">
+                               max="1920">
                     </div>
-                    <div style="flex: 1;">
-                        <label style="display: block; margin-bottom: 3px; color: #888; font-size: 12px;">
-                            Висота:
-                        </label>
+                    <div>
+                        <label class="form-sublabel" for="windowHeight">Висота:</label>
                         <input type="number" id="windowHeight" 
                                value="600"
                                min="100"
-                               max="1080"
-                               style="
-                                   width: 100px;
-                                   padding: 8px;
-                                   border-radius: 6px;
-                                   border: 1px solid #444;
-                                   background-color: #333;
-                                   color: white;
-                                   font-size: 14px;
-                               ">
+                               max="1080">
                     </div>
                 </div>
             </div>
 
             <!-- опис проєкту -->
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 5px; color: #ccc; font-size: 13px;">
-                    Опис проєкту:
-                </label>
+            <div class="form-group">
+                <label for="projectDescription">Опис проєкту:</label>
                 <textarea id="projectDescription" 
                           placeholder="Опишіть ваш проєкт тут..." 
-                          rows="4"
-                          style="
-                              width: 100%;
-                              padding: 10px;
-                              border-radius: 6px;
-                              border: 1px solid #444;
-                              background-color: #333;
-                              color: white;
-                              font-size: 14px;
-                              resize: vertical;
-                              box-sizing: border-box;
-                          "></textarea>
+                          rows="4"></textarea>
             </div>
 
             <!-- кнопки -->
-            <div style="display: flex; gap: 10px; margin-top: 20px;">
-                <button type="button" onclick="closeNewProjectModal()" style="
-                    flex: 1;
-                    padding: 12px;
-                    border-radius: 6px;
-                    border: 0;
-                    background: #555;
-                    color: white;
-                    font-size: 14px;
-                    cursor: pointer;
-                    transition: background 0.3s;
-                " onmouseover="this.style.background='#666'" onmouseout="this.style.background='#555'">
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeNewProjectModal()">
                     Скасувати
                 </button>
-                <button type="submit" style="
-                    flex: 1;
-                    padding: 12px;
-                    border-radius: 6px;
-                    border: 0;
-                    background: #4caf50;
-                    color: white;
-                    font-size: 14px;
-                    font-weight: bold;
-                    cursor: pointer;
-                    transition: background 0.3s;
-                " onmouseover="this.style.background='#45a049'" onmouseout="this.style.background='#4caf50'">
+                <button type="submit" class="btn-primary">
                     Створити проєкт
                 </button>
             </div>
