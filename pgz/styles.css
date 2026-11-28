@@ -5,12 +5,166 @@ html, body {
   height: 100%;
   margin: 0;
 }
+[hidden] { display: none !important; } /* перемагає display у правилах нижче */
 
-#resourceGallery {
-  height: 100%;
+/* === ОСНОВНИЙ МАКЕТ: редактор і консоль | бокова панель | смуга активностей === */
+#mainLayout {
+  height: calc(100vh - 60px);
+  background-color: #2a2a2a;
+}
+#workArea {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+#editorContainer {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  margin-left: 10px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+/* бокова панель */
+#rightBar {
+  flex: 0 0 400px; /* ширину змінює перетягування #panelResizer */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 20px 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #1e1e1e;
+}
+#rightBar.is-closed { display: none; }
+#panelResizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 5;
+}
+#panelResizer:hover, .is-dragging #panelResizer { background: #007acc; }
+/* під час перетягування iframe і редактор не перехоплюють мишу */
+.is-dragging { user-select: none; }
+.is-dragging iframe, .is-dragging .CodeMirror { pointer-events: none; }
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 2px 8px;
+  background: #252526;
+  color: #ddd;
+  font: 600 12px system-ui, sans-serif;
+}
+.panel-title {
+  margin-right: auto;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  padding-bottom: 6px;
+}
+.panel-actions button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #3a3d41;
+  color: #eee;
+  font: 12px system-ui, sans-serif;
+}
+.panel-actions button:hover { background: #007acc; }
+.panel-actions .icon { width: 16px; height: 16px; }
+
+/* маленька кнопка-іконка в заголовку панелі */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #ccc;
+}
+.icon-btn:hover { background: #ffffff22; color: #fff; }
+.icon-btn .icon { width: 16px; height: 16px; }
+
+#handbook {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #140b20;
+}
+
+/* смуга активностей */
+#activityBar {
+  flex: 0 0 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+}
+#activityBar button {
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: 0;
+  border-right: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: #aaa;
+  font: 10px system-ui, sans-serif;
+}
+#activityBar button:hover { color: #fff; background: #ffffff10; }
+#activityBar button.is-active { color: #fff; border-right-color: #4fc3f7; }
+#activityBar .icon { stroke-width: 1.5; }
+
+/* кнопки розкладки праворуч у верхній панелі */
+#layoutButtons {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+#layoutButtons button {
+  display: grid;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #888;
+}
+#layoutButtons button:hover { background: #ffffff18; color: #fff; }
+#layoutButtons button.is-on { color: #fff; }
+#layoutButtons .icon { width: 22px; height: 22px; stroke-width: 1.5; }
+#layoutButtons .icon-fill { stroke: none; fill: none; }
+#layoutButtons .is-on .icon-fill { fill: currentColor; }
+
+/* === ГАЛЕРЕЯ РЕСУРСІВ: одна рамка (зображення, аудіо або музика) на всю висоту панелі === */
+#resourceGallery {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 /* === СТИЛІ ГАЛЕРЕЇ РЕСУРСІВ === */
   .header {
@@ -32,18 +186,9 @@ html, body {
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     color: #333;
-    width: 90%;
+    flex: 1;
     min-height: 0;
   }
- 
-  .frame h3 {
-    color: #333;
-    margin-top:0px;
-    margin-bottom:0px;
-  }
-#imagesFrame { max-height: 38vh; }
-#soundsFrame { max-height: 19vh; }
-#musicFrame  { max-height: 20vh; }
   /* === Контейнер з прокруткою  === */
 .items-scroll {
   display: flex;
