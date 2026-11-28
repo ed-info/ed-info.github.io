@@ -61,6 +61,8 @@
   <symbol id="i-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></symbol>
   <symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-panel-bottom" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 15h18"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
 </svg>
 	<div id="page-loader">
 		<div class="spinner"></div>
@@ -1413,7 +1415,6 @@
       <svg class="icon icon-run"><use href="#i-run"/></svg><svg class="icon icon-step"><use href="#i-step"/></svg>
     </button>
     <button id="btn_stopRunning" class="toolButton" title="Припинити" style="display:none;"><svg class="icon icon-stop"><use href="#i-stop"/></svg></button>
-    <button class="toolButton" title="Відкрити консоль" data-i18n-title="console_title" onclick="showConsole()"><svg class="icon"><use href="#i-console"/></svg></button>
     <button class="toolButton" title="Новий проєкт" onclick="createNewProject()"><svg class="icon"><use href="#i-new"/></svg></button>
     <button id="btn_pgz_open" class="toolButton" title="Відкрити проєкт" onclick="importGallery()"><svg class="icon"><use href="#i-open"/></svg></button>
     <button id="btn_pgz_save" class="toolButton" title="Зберегти проєкт" onclick="exportGallery()"><svg class="icon"><use href="#i-save"/></svg></button>
@@ -1425,6 +1426,9 @@
   <input type="text" id="projectNameInput" placeholder="Назва проєкту" maxlength="32">
   <!-- праворуч: кнопки розкладки, як у VS Code (зафарбована частина — видима панель) -->
   <div id="layoutButtons">
+    <button id="btn_toggle_console" title="Показати/сховати консоль (Ctrl+J)">
+      <svg class="icon"><path class="icon-fill" d="M3 15h18v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><use href="#i-panel-bottom"/></svg>
+    </button>
     <button id="btn_toggle_panel" title="Показати/сховати бокову панель (Ctrl+B)">
       <svg class="icon"><path class="icon-fill" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/><use href="#i-panel-right"/></svg>
     </button>
@@ -1439,8 +1443,16 @@
       <span id="file_tabs" style="display:none;"><span class="file_tab file_tab_selected" data-i18n="file_tab_name">my_pgz.py</span></span>
       <div id="editor" style="position: absolute; height: 95%"></div>
     </div>
-    <div id="consoleContainer" style="min-height: 220px;max-height: 300px;border-top: 1px solid #444; overflow: auto; padding: 8px; background-color: #000; color: #fff; font-family: monospace; font-size: 14px;border-radius: 10px;margin-top: 10px;margin-left: 10px;">
-		<div id="output" style ="white-space: pre-wrap;word-break: break-word;"></div>		
+    <!-- консоль: схована, доки програма нічого не вивела (lib/layout.js) -->
+    <div id="consolePanel" hidden>
+      <div id="consoleHead" class="panel-head" title="Перетягніть, щоб змінити висоту">
+        <span class="panel-title panel-tab">Консоль</span>
+        <button id="btn_console_clear" class="icon-btn" title="Очистити"><svg class="icon"><use href="#i-clear"/></svg></button>
+        <button id="btn_console_close" class="icon-btn" title="Сховати консоль"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div id="consoleContainer">
+        <div id="output"></div>
+      </div>
     </div>
   </div>
 
@@ -2378,14 +2390,6 @@ document.getElementById('closeGameBtn').addEventListener('click', function() {
 });
 
 
-function showConsole() {
-	console.log("showConsole")
-		if (document.getElementById("consoleContainer").style.display != "none") {
-			document.getElementById("consoleContainer").style.display = "none";
-		} else {
-			document.getElementById("consoleContainer").style.display = "block";
-		}	
-}
 // створення проєкту
 async function createNewProject() {
     document.getElementById('newProjectModal').style.display = 'flex';

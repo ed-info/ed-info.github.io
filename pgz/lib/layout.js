@@ -1,4 +1,4 @@
-// Макет у стилі IDE (issue #73): бокова панель зі смугою активностей.
+// Макет у стилі IDE (issue #73): бокова панель зі смугою активностей і консоль.
 (function () {
   const $ = (id) => document.getElementById(id);
 
@@ -92,7 +92,58 @@
     window.showGallery = () => open(tab === 'handbook' ? 'images' : tab);
   }
 
+  // ---------- консоль ----------
+  function initConsole() {
+    const panel = $('consolePanel');
+    const box = $('consoleContainer');
+    const output = $('output');
+    const toggleButton = $('btn_toggle_console');
+
+    function show(visible) {
+      panel.hidden = !visible;
+      toggleButton.classList.toggle('is-on', visible);
+      refreshEditor();
+    }
+    const toggle = () => show(panel.hidden);
+
+    toggleButton.onclick = toggle;
+    $('btn_console_close').onclick = () => show(false);
+    hotkey('KeyJ', toggle);
+
+    // Очищення лишає службові елементи, які lib.js створює під час запуску
+    // (таблиця змінних, кнопка REPL).
+    const SERVICE = '#consoleOut, #watch, #btn_showREPL';
+    $('btn_console_clear').onclick = () => {
+      [...output.childNodes]
+        .filter((n) => !(n.matches && (n.matches(SERVICE) || n.querySelector(SERVICE))))
+        .forEach((n) => n.remove());
+    };
+
+    // висота змінюється перетягуванням заголовка
+    let startY, startHeight;
+    drag($('consoleHead'), (e) => {
+      startY = e.clientY;
+      startHeight = parseFloat(getComputedStyle(box).height);
+    }, (e) => {
+      const height = Math.min(Math.max(startHeight + startY - e.clientY, 60), innerHeight * 0.7);
+      box.style.height = height + 'px';
+    }, refreshEditor);
+
+    // Консоль відкривається сама при першому виводі за запуск. Якщо учень її
+    // закрив, вона не відкривається знову, навіть коли програма друкує щокадру.
+    let shownThisRun = false;
+    document.addEventListener('pgz:run', () => (shownThisRun = false));
+    document.addEventListener('pgz:output', () => {
+      if (!shownThisRun) {
+        shownThisRun = true;
+        show(true);
+      }
+    });
+    document.addEventListener('pgz:error', () => show(true));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
+    initConsole();
   });
 })();

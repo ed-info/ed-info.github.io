@@ -440,6 +440,8 @@ var PythonIDE = {
             } else {
                 c.innerHTML += text;
             }
+            // макет показує консоль, коли програма щось вивела (lib/layout.js)
+            document.dispatchEvent(new CustomEvent('pgz:output'));
             var i = 0;
             while(i < PythonIDE.python.outputListeners.length) {
                 var l = PythonIDE.python.outputListeners[i];
@@ -917,6 +919,7 @@ runCode: function(runMode) {
         
         const output = document.getElementById('output');
         if (output) output.innerHTML = html;
+        document.dispatchEvent(new CustomEvent('pgz:run'));
         
         const btnShowREPL = document.getElementById('btn_showREPL');
         if (btnShowREPL) {
@@ -976,6 +979,7 @@ runCode: function(runMode) {
 handleError: function(err) {
     PythonIDE.running = false;
     console.log(err);
+    document.dispatchEvent(new CustomEvent('pgz:error'));
     
     // Створюємо модальне вікно з помилкою
     var modalHtml = `

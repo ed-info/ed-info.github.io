@@ -29,6 +29,36 @@ html, body {
   background-color: #fff;
 }
 
+/* консоль під редактором, як нижня панель у VS Code */
+#consoleHead {
+  flex-wrap: nowrap;
+  min-height: 28px;
+  margin: 6px 0 0 10px;
+  border-radius: 10px 10px 0 0;
+  cursor: row-resize;
+}
+.panel-tab {
+  padding: 4px 2px;
+  border-bottom: 2px solid #007acc;
+  cursor: default;
+}
+#consoleContainer {
+  height: 200px; /* висоту змінює перетягування #consoleHead */
+  min-height: 60px;
+  margin-left: 10px;
+  padding: 8px;
+  overflow: auto;
+  border-radius: 0 0 10px 10px;
+  background-color: #000;
+  color: #fff;
+  font-family: monospace;
+  font-size: 14px;
+}
+#output {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* бокова панель */
 #rightBar {
   flex: 0 0 400px; /* ширину змінює перетягування #panelResizer */
