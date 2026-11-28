@@ -1,4 +1,5 @@
-// Макет у стилі IDE (issue #73): бокова панель зі смугою активностей і консоль.
+// Макет у стилі IDE (issue #73): бокова панель зі смугою активностей, консоль,
+// плаваюче вікно гри.
 (function () {
   const $ = (id) => document.getElementById(id);
 
@@ -142,8 +143,29 @@
     document.addEventListener('pgz:error', () => show(true));
   }
 
+  // ---------- вікно гри ----------
+  // Перетягується за заголовок, але не за межі вікна браузера:
+  // на заголовку кнопка закриття гри.
+  function initGameWindow() {
+    const win = $('gameWindow');
+    const header = $('gameHeader');
+    const KEEP_VISIBLE = 80; // px заголовка, що завжди лишаються на екрані
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+    let dx, dy;
+    drag(header, (e) => {
+      const r = win.getBoundingClientRect();
+      dx = e.clientX - r.left;
+      dy = e.clientY - r.top;
+      win.style.position = 'absolute';
+    }, (e) => {
+      win.style.left = clamp(e.clientX - dx, KEEP_VISIBLE - win.offsetWidth, innerWidth - KEEP_VISIBLE) + 'px';
+      win.style.top = clamp(e.clientY - dy, 0, innerHeight - header.offsetHeight) + 'px';
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     initConsole();
+    initGameWindow();
   });
 })();

@@ -1679,10 +1679,16 @@ stop: function() {
             }
         };
         
+        // Вікно гри не перекриває сторінку, тож під час гри можна правити код.
+        // Клавіші, натиснуті в редакторі чи полі вводу, гра не отримує.
+        function typingInPage(e) {
+            return e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"], .CodeMirror');
+        }
+
         window.addEventListener('keyup', function(e) {
             if(!PythonIDE.running) {
                 PythonIDE.keyHandlers = [];
-            } else {
+            } else if(!typingInPage(e)) {
                 if([37, 38, 39, 40].indexOf(e.keyCode) > -1) {
                     e.preventDefault();
                 }
@@ -1695,7 +1701,7 @@ stop: function() {
         window.addEventListener('keydown', function(e) {
             if(!PythonIDE.running) {
                 PythonIDE.keyHandlers = [];
-            } else {
+            } else if(!typingInPage(e)) {
                 if([37, 38, 39, 40, 116].indexOf(e.keyCode) > -1) {
                     e.preventDefault();
                 }

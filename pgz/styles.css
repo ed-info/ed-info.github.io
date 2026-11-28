@@ -189,6 +189,65 @@ html, body {
 #layoutButtons .icon-fill { stroke: none; fill: none; }
 #layoutButtons .is-on .icon-fill { fill: currentColor; }
 
+/* === ВІКНО ГРИ === */
+/* Шар на весь екран лише центрує вікно; кліки крізь нього йдуть на сторінку,
+   тож редактор і панелі доступні під час гри. */
+#gameModal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+#gameWindow, #virtual-gamepad { pointer-events: auto; }
+#gameWindow {
+  position: relative; /* lib/layout.js робить absolute, коли вікно перетягують */
+  max-width: 1280px;
+  max-height: 1024px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #222;
+  border-radius: 8px;
+  background: #1a1a1a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .7);
+}
+#gameHeader {
+  flex: 0 0 30px; /* pgzrun резервує під заголовок 30px висоти вікна */
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 1px solid #444;
+  background: #2a2a2a;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: move;
+}
+.game-header-spacer { width: 28px; }
+#closeGameBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  padding: 0 0 2px;
+  border: 1px solid #222;
+  border-radius: 5px;
+  background: #ff0000;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+#gameWindow #gameCanvas {
+  flex: 1;
+  display: block;
+  background-color: #000;
+}
+
 /* === ГАЛЕРЕЯ РЕСУРСІВ: одна рамка (зображення, аудіо або музика) на всю висоту панелі === */
 #resourceGallery {
   flex: 1;
