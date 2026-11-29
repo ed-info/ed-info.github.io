@@ -440,6 +440,8 @@ var PythonIDE = {
             } else {
                 c.innerHTML += text;
             }
+            // макет показує консоль, коли програма щось вивела (lib/layout.js)
+            document.dispatchEvent(new CustomEvent('pgz:output'));
             var i = 0;
             while(i < PythonIDE.python.outputListeners.length) {
                 var l = PythonIDE.python.outputListeners[i];
@@ -867,7 +869,6 @@ runCode: function(runMode) {
             runMode = "normal";
         PythonIDE.runMode = runMode;
         PythonIDE.python.outputListeners = [];
-        PythonIDE.showHint(selectedLang === 'en' ? "Program is running..." : "Програма виконується...");
         
         const btnStopRunningEl = document.getElementById('btn_stopRunning');
         if (btnStopRunningEl) btnStopRunningEl.classList.add('visibleButton');
@@ -918,6 +919,7 @@ runCode: function(runMode) {
         
         const output = document.getElementById('output');
         if (output) output.innerHTML = html;
+        document.dispatchEvent(new CustomEvent('pgz:run'));
         
         const btnShowREPL = document.getElementById('btn_showREPL');
         if (btnShowREPL) {
@@ -944,8 +946,6 @@ runCode: function(runMode) {
         Sk.misceval.callsimAsync(handlers, function() {
             return Sk.importMainWithBody(PythonIDE.currentFile.replace(".py", ""),false,code,true);
         }).then(function(module){
-            PythonIDE.showHint(selectedLang === 'en' ? "The program has completed execution." : "Програма завершила виконання.");
-            
             if (btnStopRunning) btnStopRunning.style.display = "none";
             if (btnRun) btnRun.style.display = "block";
             
@@ -979,6 +979,7 @@ runCode: function(runMode) {
 handleError: function(err) {
     PythonIDE.running = false;
     console.log(err);
+    document.dispatchEvent(new CustomEvent('pgz:error'));
     
     // Створюємо модальне вікно з помилкою
     var modalHtml = `
@@ -1678,10 +1679,16 @@ stop: function() {
             }
         };
         
+        // Вікно гри не перекриває сторінку, тож під час гри можна правити код.
+        // Клавіші, натиснуті в редакторі чи полі вводу, гра не отримує.
+        function typingInPage(e) {
+            return e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"], .CodeMirror');
+        }
+
         window.addEventListener('keyup', function(e) {
             if(!PythonIDE.running) {
                 PythonIDE.keyHandlers = [];
-            } else {
+            } else if(!typingInPage(e)) {
                 if([37, 38, 39, 40].indexOf(e.keyCode) > -1) {
                     e.preventDefault();
                 }
@@ -1694,7 +1701,7 @@ stop: function() {
         window.addEventListener('keydown', function(e) {
             if(!PythonIDE.running) {
                 PythonIDE.keyHandlers = [];
-            } else {
+            } else if(!typingInPage(e)) {
                 if([37, 38, 39, 40, 116].indexOf(e.keyCode) > -1) {
                     e.preventDefault();
                 }
@@ -1849,13 +1856,6 @@ if(localStorage.loadAction === "restoreCode") {
         
         const toolButtons = document.querySelectorAll('.toolButton');
         toolButtons.forEach(function(btn) {
-            btn.addEventListener('mouseenter', function(e) {
-                const alt = e.currentTarget.getAttribute('alt');
-                if (alt) {
-                    PythonIDE.showHint(alt);
-                }
-            });
-            
             btn.addEventListener('click', function(e) {
                 switch (e.currentTarget.id) {
                     case 'btn_reset_code':
@@ -1901,10 +1901,10 @@ if(localStorage.loadAction === "restoreCode") {
                         PythonIDE.saveChoice();
                         break;
                     case 'btn_run':
+                        // режим запуску зберігається в data-mode (див. radio_run_mode_*)
                         const btnRun = document.getElementById('btn_run');
-                        const imgSrc = btnRun ? btnRun.getAttribute('src') : '';
-                        if (imgSrc === "./media/play.png") PythonIDE.runCode();
-                        if (imgSrc === "./media/step.png") PythonIDE.runCode("step");
+                        if (btnRun && btnRun.dataset.mode === "step") PythonIDE.runCode("step");
+                        else PythonIDE.runCode();
                         break;
                 }
             });
@@ -2013,12 +2013,12 @@ initSettings: function() {
                     case 'radio_run_mode_all':
                         PythonIDE.runMode = "normal";
                         const btnRun = document.getElementById('btn_run');
-                        if (btnRun) btnRun.src = "./media/play.png";
+                        if (btnRun) btnRun.dataset.mode = "normal";
                         break;
                     case 'radio_run_mode_single':
                         PythonIDE.runMode = "step";
                         const btnRunStep = document.getElementById('btn_run');
-                        if (btnRunStep) btnRunStep.src = "./media/step.png";
+                        if (btnRunStep) btnRunStep.dataset.mode = "step";
                         break;
                     case 'radio_run_mode_anim':
                         PythonIDE.runMode = "anim";

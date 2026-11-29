@@ -56,12 +56,7 @@ function renderImportCategories() {
   categories.forEach(cat => {
     const btn = document.createElement('button');
     btn.textContent = cat;
-    btn.style.background = cat === currentCategory ? '#007bff' : '#444';
-    btn.style.color = 'white';
-    btn.style.border = '1px solid #666';
-    btn.style.borderRadius = '20px';
-    btn.style.padding = '4px 12px';
-    btn.style.cursor = 'pointer';
+    btn.classList.toggle('is-selected', cat === currentCategory);
     btn.onclick = () => loadCategory(cat);
     container.appendChild(btn);
   });
@@ -593,7 +588,12 @@ document.addEventListener('click', function(e) {
   }
 });
 // --- ДРАГ-ЕНД-ДРОП ФУНКЦІОНАЛ ---
+// Обробники вішаються на document, тож додаємо їх лише раз:
+// initializeAssetsGallery() викликається при кожному відкритті галереї.
+let dragAndDropEnabled = false;
 function enableDragAndDrop() {
+  if (dragAndDropEnabled) return;
+  dragAndDropEnabled = true;
   // Робимо елементи галереї перетягуваними
 document.addEventListener('dragstart', function(e) {
     console.log("Drag Start")
