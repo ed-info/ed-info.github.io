@@ -3592,7 +3592,7 @@ Sk.globals.clock = Sk.misceval.callsim(Clock);
             }
         }
         let canvas = document.getElementById('gameCanvas');
-        const modalContainer = document.querySelector('#gameModal > div'); // внутрішній контейнер
+        const modalContainer = document.getElementById('gameWindow'); // вікно гри: заголовок + canvas
         if (modalContainer && document.getElementById('gameCanvas')) {
             // встановлюємо розміри контейнера (заголовок + canvas)
             modalContainer.style.width = width + 'px';

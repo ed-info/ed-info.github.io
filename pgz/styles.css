@@ -5,12 +5,255 @@ html, body {
   height: 100%;
   margin: 0;
 }
+[hidden] { display: none !important; } /* перемагає display у правилах нижче */
 
-#resourceGallery {
-  height: 100%;
+/* === ОСНОВНИЙ МАКЕТ: редактор і консоль | бокова панель | смуга активностей === */
+#mainLayout {
+  height: calc(100vh - 60px);
+  background-color: #2a2a2a;
+}
+#workArea {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+#editorContainer {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  margin-left: 10px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+/* консоль під редактором, як нижня панель у VS Code */
+#consoleHead {
+  flex-wrap: nowrap;
+  min-height: 28px;
+  margin: 6px 0 0 10px;
+  border-radius: 10px 10px 0 0;
+  cursor: row-resize;
+}
+.panel-tab {
+  padding: 4px 2px;
+  border-bottom: 2px solid #007acc;
+  cursor: default;
+}
+#consoleContainer {
+  height: 200px; /* висоту змінює перетягування #consoleHead */
+  min-height: 60px;
+  margin-left: 10px;
+  padding: 8px;
+  overflow: auto;
+  border-radius: 0 0 10px 10px;
+  background-color: #000;
+  color: #fff;
+  font-family: monospace;
+  font-size: 14px;
+}
+#output {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* бокова панель */
+#rightBar {
+  flex: 0 0 400px; /* ширину змінює перетягування #panelResizer */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 20px 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #1e1e1e;
+}
+#rightBar.is-closed { display: none; }
+#panelResizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 5;
+}
+#panelResizer:hover, .is-dragging #panelResizer { background: #007acc; }
+/* під час перетягування iframe і редактор не перехоплюють мишу */
+.is-dragging { user-select: none; }
+.is-dragging iframe, .is-dragging .CodeMirror { pointer-events: none; }
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 2px 8px;
+  background: #252526;
+  color: #ddd;
+  font: 600 12px system-ui, sans-serif;
+}
+.panel-title {
+  margin-right: auto;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  padding-bottom: 6px;
+}
+.panel-actions button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #3a3d41;
+  color: #eee;
+  font: 12px system-ui, sans-serif;
+}
+.panel-actions button:hover { background: #007acc; }
+.panel-actions .icon { width: 16px; height: 16px; }
+
+/* маленька кнопка-іконка в заголовку панелі */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #ccc;
+}
+.icon-btn:hover { background: #ffffff22; color: #fff; }
+.icon-btn .icon { width: 16px; height: 16px; }
+
+#handbook {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #140b20;
+}
+
+/* смуга активностей */
+#activityBar {
+  flex: 0 0 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+}
+#activityBar button {
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: 0;
+  border-right: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: #aaa;
+  font: 10px system-ui, sans-serif;
+}
+#activityBar button:hover { color: #fff; background: #ffffff10; }
+#activityBar button.is-active { color: #fff; border-right-color: #4fc3f7; }
+#activityBar .icon { stroke-width: 1.5; }
+
+/* кнопки розкладки праворуч у верхній панелі */
+#layoutButtons {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+#layoutButtons button {
+  display: grid;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #888;
+}
+#layoutButtons button:hover { background: #ffffff18; color: #fff; }
+#layoutButtons button.is-on { color: #fff; }
+#layoutButtons .icon { width: 22px; height: 22px; stroke-width: 1.5; }
+#layoutButtons .icon-fill { stroke: none; fill: none; }
+#layoutButtons .is-on .icon-fill { fill: currentColor; }
+
+/* === ВІКНО ГРИ === */
+/* Шар на весь екран лише центрує вікно; кліки крізь нього йдуть на сторінку,
+   тож редактор і панелі доступні під час гри. */
+#gameModal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+#gameWindow, #virtual-gamepad { pointer-events: auto; }
+#gameWindow {
+  position: relative; /* lib/layout.js робить absolute, коли вікно перетягують */
+  max-width: 1280px;
+  max-height: 1024px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #222;
+  border-radius: 8px;
+  background: #1a1a1a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .7);
+}
+#gameHeader {
+  flex: 0 0 30px; /* pgzrun резервує під заголовок 30px висоти вікна */
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 1px solid #444;
+  background: #2a2a2a;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: move;
+}
+.game-header-spacer { width: 28px; }
+#closeGameBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  padding: 0 0 2px;
+  border: 1px solid #222;
+  border-radius: 5px;
+  background: #ff0000;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+#gameWindow #gameCanvas {
+  flex: 1;
+  display: block;
+  background-color: #000;
+}
+
+/* === ГАЛЕРЕЯ РЕСУРСІВ: одна рамка (зображення, аудіо або музика) на всю висоту панелі === */
+#resourceGallery {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 /* === СТИЛІ ГАЛЕРЕЇ РЕСУРСІВ === */
   .header {
@@ -32,18 +275,9 @@ html, body {
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     color: #333;
-    width: 90%;
+    flex: 1;
     min-height: 0;
   }
- 
-  .frame h3 {
-    color: #333;
-    margin-top:0px;
-    margin-bottom:0px;
-  }
-#imagesFrame { max-height: 38vh; }
-#soundsFrame { max-height: 19vh; }
-#musicFrame  { max-height: 20vh; }
   /* === Контейнер з прокруткою  === */
 .items-scroll {
   display: flex;
@@ -302,15 +536,13 @@ html {
 	background: #2a2a2a;;	
 }
 
+/* === ВЕРХНЯ ПАНЕЛЬ === */
 #topPanel {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 40px;
+  position: relative;
+  height: 60px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 15px;
+  padding: 0 10px;
   background: #2a2a2a;
   z-index: 1000; /* гарантовано над усім */
   box-sizing: border-box;
@@ -319,24 +551,85 @@ html {
 #topPanel .toolPanel {
   display: flex;
   align-items: center;
-  gap: 8px; /* відступ між кнопками */
-  margin-top: 20px;
+  gap: 4px; /* відступ між кнопками */
+}
+
+/* логотип: верхня частина media/splash.png (геймпад «PG») без підпису */
+#appLogo {
+  flex: 0 0 auto;
+  width: 66px;
+  height: 40px;
+  margin-right: 8px;
+  border-radius: 8px;
+  background: #140b20 url("./media/splash.png") no-repeat -17px -45px / 100px auto;
+}
+
+/* однотонні іконки Lucide з <svg id="icons"> в index.html */
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #topPanel .toolButton {
-  height: 40px;
-  width: auto;
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #d4d4d4;
   cursor: pointer;
-  z-index:100;
 }
+#topPanel .toolButton:hover { background: #ffffff18; }
+#topPanel .toolButton .icon { display: block; }
+#btn_run { color: #4caf50; }
+#btn_stopRunning { color: #f44336; }
+/* «Виконати» показує іконку свого режиму (data-mode задає lib.js) */
+#btn_run[data-mode="step"] .icon-run,
+#btn_run:not([data-mode="step"]) .icon-step { display: none; }
 
+/* назва проєкту по центру панелі */
+#projectNameInput {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 240px;
+  height: 28px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid #555;
+  border-radius: 4px;
+  outline: none;
+  background: #3c3c3c;
+  color: #ddd;
+  font: 13px system-ui, "Segoe UI", sans-serif;
+  text-align: center;
+}
+#projectNameInput:hover { border-color: #6a6a6a; }
+#projectNameInput:focus { border-color: #007acc; box-shadow: 0 0 0 1px #007acc; color: #fff; }
 
-
-.toolButton {
-	max-width: 50px;
-	max-height: 50px;
-	transition: all 1s;
-	border-radius:10px;
+/* сповіщення PythonIDE.showHint() у правому нижньому куті */
+#hintBar {
+  position: fixed;
+  right: 16px;
+  bottom: 70px;
+  z-index: 100001;
+  max-width: 360px;
+  padding: 10px 14px;
+  background: #252526;
+  color: #ccc;
+  border: 1px solid #3c3c3c;
+  border-left: 3px solid #007acc;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  font: 13px/1.4 system-ui, sans-serif;
+  cursor: pointer;
 }
 
 .hiddenButton {
@@ -372,13 +665,12 @@ width: 80%;
 #recover_time{
 	font-family: monospace;
 	border-radius: 5px;
-	margin: 10px;
+	margin: 20px 10px 10px;
 	padding: 30px;
 	float: right;
-	border-style: solid;
-	border-color: #000;
-	border-width: 1px;
-	background-color: #FFF;
+	border: 1px solid #3c3c3c;
+	background-color: #1e1e1e;
+	color: #ccc;
 }
 
 #recover_time_hours {
@@ -724,11 +1016,6 @@ li.CodeMirror-hint-active {
   /*.toolButton:hover {
     width:60px;
  }*/
- 
- #hintBar {
-	font-size: 2em;
-	height: 2em;	 
- }
 }
 
 @media print {
