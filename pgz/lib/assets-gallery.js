@@ -685,6 +685,27 @@ async function initializeAssetsGallery() {
   await refreshGallery();
   enableDragAndDrop();
 }
+// Браузер не програє аудіо з data URL типу application/octet-stream,
+// тому тип визначаємо за розширенням файлу.
+const MIME_TYPES = {
+  mp3: 'audio/mpeg',
+  ogg: 'audio/ogg',
+  wav: 'audio/wav',
+  m4a: 'audio/mp4',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  bmp: 'image/bmp',
+  svg: 'image/svg+xml'
+};
+
+function mimeFromPath(path) {
+  const ext = path.split('.').pop().toLowerCase();
+  return MIME_TYPES[ext] || 'application/octet-stream';
+}
+
 async function importGallery() {
     const input = document.createElement('input');
     input.type = 'file';
@@ -716,8 +737,7 @@ async function importGallery() {
                 const folder = path.split('/')[0];
                 if (['images', 'sounds', 'music'].includes(folder)) {
                     const fileData = await zip.file(path).async('base64');
-                    // Логіка визначення MIME-типу та запис через fs.write...
-                    const dataUrl = `data:application/octet-stream;base64,${fileData}`;
+                    const dataUrl = `data:${mimeFromPath(path)};base64,${fileData}`;
                     await fs.write('/' + path, dataUrl);
                 }
             }
@@ -790,7 +810,7 @@ async function loadProjectFromUrl(rawUrl) {
 
         // Використовуємо універсальний метод отримання base64 (як в importGallery)
         const fileData = await fileEntry.async('base64');
-        const dataUrl = `data:application/octet-stream;base64,${fileData}`;
+        const dataUrl = `data:${mimeFromPath(path)};base64,${fileData}`;
         
         await fs.write('/' + path, dataUrl);
         console.log(`Імпортовано: ${path}`);
